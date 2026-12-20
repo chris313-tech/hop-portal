@@ -1,0 +1,10 @@
+.superpowers/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/*.db
+backend/uploads/
+backend/.env
+frontend/node_modules/
+frontend/dist/
+frontend/.env
