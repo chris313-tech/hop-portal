@@ -34,3 +34,7 @@ export const PhoneIcon = (p: P) => <Svg {...p}><rect x="6" y="2" width="12" heig
 export const LockIcon = (p: P) => <Svg {...p}><rect x="4" y="10" width="16" height="11" rx="3" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></Svg>;
 export const ChevronIcon = (p: P) => <Svg {...p}><path d="M9 5l7 7-7 7" /></Svg>;
 export const LogoutIcon = (p: P) => <Svg {...p}><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" /><path d="M10 8l-4 4 4 4M6 12h10" /></Svg>;
+export const MicIcon = (p: P) => <Svg {...p}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></Svg>;
+export const StopIcon = (p: P) => <Svg {...p}><rect x="6" y="6" width="12" height="12" rx="2" /></Svg>;
+export const TriangleIcon = (p: P) => <Svg {...p}><path d="M8 5l11 7-11 7z" /></Svg>;
+export const PauseIcon = (p: P) => <Svg {...p}><path d="M9 5v14M15 5v14" /></Svg>;

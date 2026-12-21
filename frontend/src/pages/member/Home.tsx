@@ -3,7 +3,8 @@ import { Link } from "react-router";
 import { api, ApiError, assetUrl } from "../../api/client";
 import { useAuth } from "../../auth/AuthContext";
 import { toast } from "../../components/Toast";
-import { greeting, useLatest, useMySundays } from "./churchData";
+import { greeting, useLatest, useLatestVoice, useMySundays } from "./churchData";
+import { VoicePlayer } from "../../components/VoicePlayer";
 import type { ChurchSettings } from "../../api/types";
 import { MemberLayout } from "../../components/MemberLayout";
 import { AgainIcon, AlertIcon, ChurchIcon, HandIcon, PictureIcon, PinIcon, PlayIcon, SpeakerIcon, TickIcon } from "../../components/Icons";
@@ -18,6 +19,7 @@ export function Home() {
   const { user } = useAuth();
   const sundays = useMySundays();
   const { videos, photos } = useLatest();
+  const voice = useLatestVoice();
   const [state, setState] = useState<State>("idle");
   const [hours, setHours] = useState({ start: "08:00", end: "13:00" });
 
@@ -88,6 +90,19 @@ export function Home() {
           <SpeakerIcon size={22} /> Listen
         </button>
       </div>
+
+      {voice?.audio_url && (
+        <section className="card pad voice-card" aria-label="Voice message from church">
+          <div className="voice-card-head">
+            <SpeakerIcon size={22} />
+            <div>
+              <strong>{voice.title}</strong>
+              <span className="muted">{voice.author}</span>
+            </div>
+          </div>
+          <VoicePlayer src={voice.audio_url} title={voice.title} />
+        </section>
+      )}
 
       {sundays && (
         <div className="card pad progress-card">

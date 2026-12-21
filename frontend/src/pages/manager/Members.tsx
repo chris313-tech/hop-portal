@@ -81,15 +81,15 @@ export function Members() {
       <section className="section">
         {rows?.length === 0 && <p className="muted">No one found.</p>}
         {!!rows?.length && (
-          <table className="t">
+          <table className="t t-cards">
             <thead><tr><th>Name</th><th>Phone</th><th>Gender</th><th>Role</th><th>Sundays (of 8)</th><th></th></tr></thead>
             <tbody>
               {rows.map((p) => (
                 <tr key={p.id}>
-                  <td><Avatar name={p.full_name} photoUrl={p.photo_url} size={32} /> {p.full_name}</td>
-                  <td>{p.phone}</td>
-                  <td>{p.gender === "male" ? "Male" : "Female"}</td>
-                  <td>
+                  <td className="cell-name"><span className="person"><Avatar name={p.full_name} photoUrl={p.photo_url} size={36} /> <strong>{p.full_name}</strong></span></td>
+                  <td data-label="Phone">{p.phone}</td>
+                  <td data-label="Gender">{p.gender === "male" ? "Male" : "Female"}</td>
+                  <td data-label="Role">
                     {!isManager || p.id === user?.id ? <span className="chip manager">{p.role}</span> : (
                       <select aria-label={`Role for ${p.full_name}`} value={p.role} onChange={(e) => changeRole(p, e.target.value as Role)}>
                         <option value="member">member</option>
@@ -98,8 +98,8 @@ export function Members() {
                       </select>
                     )}
                   </td>
-                  <td>{p.attended_8wk}</td>
-                  <td>
+                  <td data-label="Sundays (of 8)">{p.attended_8wk}</td>
+                  <td className="cell-actions">
                     {mayAct(p) && (
                       <>
                         <ResetPin person={p} onDone={setDone} />{" "}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../../api/client";
-import type { Photo, Video } from "../../api/types";
+import type { Announcement, Photo, Video } from "../../api/types";
 
 export interface MySundays { attended: number; total: number; weeks: { date: string; present: boolean }[] }
 
@@ -34,4 +34,14 @@ export function useLatest() {
     api<Photo[]>("/photos").then((p) => Array.isArray(p) && setPhotos(p.slice(0, 4))).catch(() => {});
   }, []);
   return { videos, photos };
+}
+
+/** The newest voice message from church, for the Home page. Null if there is none. */
+export function useLatestVoice() {
+  const [voice, setVoice] = useState<Announcement | null>(null);
+  useEffect(() => {
+    api<Announcement[]>("/announcements")
+      .then((list) => Array.isArray(list) && setVoice(list.find((a) => a.audio_url) ?? null)).catch(() => {});
+  }, []);
+  return voice;
 }

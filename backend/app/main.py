@@ -8,13 +8,14 @@ from fastapi.staticfiles import StaticFiles
 
 from app import models  # noqa: F401  (registers tables)
 from app.config import settings
-from app.db import Base, engine
+from app.db import Base, engine, ensure_columns
 from app.routers import announcements, auth, checkins, deleted, photos, reports, settings as settings_router, users, videos
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(engine)
+    ensure_columns(engine)
     os.makedirs(settings.uploads_dir, exist_ok=True)
     yield
 

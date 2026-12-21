@@ -24,6 +24,8 @@ export interface Photo { id: number; caption: string; url: string; posted_by: st
 
 export interface Announcement {
   id: number; title: string; body: string; author: string; created_at: string; read: boolean;
+  /** Set for a voice message: the recording to play. */
+  audio_url?: string | null;
 }
 
 export interface ChurchSettings {

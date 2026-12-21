@@ -5,6 +5,7 @@ import { useAuth } from "../auth/AuthContext";
 import { ConfirmDelete } from "./ConfirmDelete";
 import { BellIcon } from "./Icons";
 import { Sheet } from "./Sheet";
+import { VoicePlayer } from "./VoicePlayer";
 
 function when(iso: string) {
   return new Date(iso + (iso.endsWith("Z") ? "" : "Z")).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
@@ -52,7 +53,8 @@ export function MessagesButton() {
             {items?.map((a) => (
               <article key={a.id} className="msg-item">
                 <strong>{a.title}</strong>
-                <span style={{ whiteSpace: "pre-line", lineHeight: 1.5 }}>{a.body}</span>
+                {a.audio_url && <VoicePlayer src={a.audio_url} title={a.title} />}
+                {a.body && <span style={{ whiteSpace: "pre-line", lineHeight: 1.5 }}>{a.body}</span>}
                 <span className="muted" style={{ fontSize: 12 }}>{when(a.created_at)} · {a.author}</span>
                 {canDelete && (
                   <div className="row-end">

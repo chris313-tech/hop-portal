@@ -100,3 +100,4 @@ class AnnouncementOut(BaseModel):
     author: str
     created_at: datetime
     read: bool
+    audio_url: str | None = None

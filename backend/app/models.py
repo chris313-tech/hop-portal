@@ -91,6 +91,7 @@ class Announcement(SoftDelete, Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     title: Mapped[str] = mapped_column(String(200))
     body: Mapped[str] = mapped_column(Text)
+    audio_file: Mapped[str | None] = mapped_column(String(64), nullable=True, default=None)  # uploads/voice/<name>
     created_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 

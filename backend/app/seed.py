@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import settings
-from app.db import Base, SessionLocal, engine
+from app.db import Base, SessionLocal, engine, ensure_columns
 from app.models import User
 from app.phone import normalize_phone
 from app.security import hash_pin
@@ -28,6 +28,7 @@ def main() -> None:
     if not settings.manager_phone or not settings.manager_pin:
         raise SystemExit("Set MANAGER_PHONE and MANAGER_PIN in backend/.env first.")
     Base.metadata.create_all(engine)
+    ensure_columns(engine)
     with SessionLocal() as db:
         created = ensure_manager(db, settings.manager_phone, settings.manager_pin, settings.manager_name)
     print("Manager account created." if created else "A manager already exists; nothing changed.")
