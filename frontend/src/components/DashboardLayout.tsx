@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { NavLink, useNavigate } from "react-router";
 import { useAuth } from "../auth/AuthContext";
+import { ToastHost } from "./Toast";
 
 export interface NavItem { to: string; label: string; end?: boolean }
 
@@ -43,7 +44,7 @@ export function DashboardLayout({ nav, title, kicker, headerRight, children }: {
           ))}
         </nav>
         <div className="dash-foot">
-          <NavLink to="/home" className="side-link">My check-in</NavLink>
+          <NavLink to="/home" className="side-link">My Present page</NavLink>
           <span>Signed in as <strong>{user?.full_name}</strong> · {user?.role}</span>
           <button type="button" className="link-btn" onClick={() => { logout(); navigate("/signin"); }}>Sign out</button>
         </div>
@@ -58,6 +59,7 @@ export function DashboardLayout({ nav, title, kicker, headerRight, children }: {
         </div>
         {children}
       </main>
+      <ToastHost />
     </div>
   );
 }

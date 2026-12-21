@@ -74,6 +74,9 @@ test("members: search, role change, reset PIN, delete", async () => {
   await userEvent.type(screen.getByLabelText("New 4-digit PIN"), "4321");
   await userEvent.click(screen.getByRole("button", { name: "Save new PIN" }));
   await vi.waitFor(() => expect(calls.some((c) => c.startsWith("POST /users/1/reset-pin") && c.includes("4321"))).toBe(true));
+  // the confirmation pops up on screen (a phone may be scrolled far below the top of the page)
+  expect(await screen.findByTestId("toast")).toHaveTextContent("New PIN saved for Ama Mensah");
+  expect(within(row).getByText(/New PIN saved/)).toBeInTheDocument();
 
   await userEvent.click(within(row).getByRole("button", { name: "Delete Ama Mensah" }));
   await userEvent.click(screen.getByRole("button", { name: "Yes, delete" }));

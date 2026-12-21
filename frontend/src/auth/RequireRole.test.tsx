@@ -14,9 +14,9 @@ test("member visiting manager page goes to /home", () => {
   expect(screen.getByTestId("location")).toHaveTextContent("/home");
 });
 
-test("admin visiting manager page goes to /admin/videos", () => {
+test("admin visiting manager page goes to the Present page", () => {
   renderAt(page, { path: "/manager", user: { ...member, role: "admin" } });
-  expect(screen.getByTestId("location")).toHaveTextContent("/admin/videos");
+  expect(screen.getByTestId("location")).toHaveTextContent("/home");
 });
 
 test("manager sees the page", () => {

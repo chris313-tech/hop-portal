@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../../api/client";
 import type { MemberRow, Role } from "../../api/types";
 import { DashboardLayout } from "../../components/DashboardLayout";
+import { toast } from "../../components/Toast";
 import { Avatar } from "../../components/Avatar";
 import { ConfirmDelete } from "../../components/ConfirmDelete";
 import { useAuth } from "../../auth/AuthContext";
@@ -11,20 +12,25 @@ function ResetPin({ person, onDone }: { person: MemberRow; onDone: (msg: string)
   const [open, setOpen] = useState(false);
   const [pin, setPin] = useState("");
   const [error, setError] = useState("");
+  const [saved, setSaved] = useState("");
   async function save(e: FormEvent) {
     e.preventDefault();
     setError("");
     try {
       await api(`/users/${person.id}/reset-pin`, { method: "POST", body: { pin } });
       setOpen(false); setPin("");
-      onDone(`New PIN saved for ${person.full_name}. Tell them the new PIN.`);
+      const msg = `New PIN saved for ${person.full_name}. Tell them the new PIN.`;
+      setSaved(msg);
+      toast(msg);
+      onDone(msg);
     } catch (err) {
       setError(errorText(err, "Could not reset the PIN."));
     }
   }
   return (
     <>
-      <button type="button" className="link-btn" aria-label={`Reset PIN for ${person.full_name}`} onClick={() => setOpen(true)}>Reset PIN</button>
+      <button type="button" className="link-btn" aria-label={`Reset PIN for ${person.full_name}`} onClick={() => { setSaved(""); setOpen(true); }}>Reset PIN</button>
+      {saved && <span className="ok saved-note">✓ New PIN saved</span>}
       {open && (
         <div className="modal-backdrop">
           <form className="modal" role="dialog" aria-modal="true" aria-label="Reset PIN" onSubmit={save}>

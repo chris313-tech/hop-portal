@@ -23,8 +23,14 @@ export function useAuth(): AuthValue {
 }
 
 /** Where each role lands after signing in. */
-export function homeFor(role: Role): string {
-  return role === "manager" ? "/manager" : role === "admin" ? "/admin/videos" : "/home";
+/** Everyone, admins and the manager too, opens on the big Present page. */
+export function homeFor(_role: Role): string {
+  return "/home";
+}
+
+/** Where an admin's or the manager's own tools start. */
+export function toolsFor(role: Role): string | null {
+  return role === "manager" ? "/manager" : role === "admin" ? "/admin/videos" : null;
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {

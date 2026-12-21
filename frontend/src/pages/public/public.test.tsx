@@ -37,12 +37,12 @@ test("sign in shows wrong PIN message on 401", async () => {
   expect(await screen.findByRole("alert")).toHaveTextContent("Wrong phone number or PIN.");
 });
 
-test("sign in sends admins to their dashboard", async () => {
+test("sign in sends admins to the big Present page like everyone", async () => {
   const auth = fakeAuth(null, { login: vi.fn().mockResolvedValue({ ...member, role: "admin" }) });
   renderAt(<SignIn />, { path: "/signin", auth });
   await fill();
   await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
-  expect(await screen.findByTestId("location")).toHaveTextContent("/admin/videos");
+  expect(await screen.findByTestId("location")).toHaveTextContent("/home");
   expect(auth.login).toHaveBeenCalledWith("0241234567", "1234");
 });
 

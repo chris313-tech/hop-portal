@@ -38,3 +38,4 @@ export const MicIcon = (p: P) => <Svg {...p}><rect x="9" y="3" width="6" height=
 export const StopIcon = (p: P) => <Svg {...p}><rect x="6" y="6" width="12" height="12" rx="2" /></Svg>;
 export const TriangleIcon = (p: P) => <Svg {...p}><path d="M8 5l11 7-11 7z" /></Svg>;
 export const PauseIcon = (p: P) => <Svg {...p}><path d="M9 5v14M15 5v14" /></Svg>;
+export const GridIcon = (p: P) => <Svg {...p}><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></Svg>;

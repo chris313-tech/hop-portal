@@ -13,6 +13,22 @@ test("member tabs are links to separate pages, current one marked", async () => 
   expect(screen.getByRole("link", { name: /My Sundays/ })).toHaveAttribute("href", "/sundays");
 });
 
+test("admins and the manager get a Manage tab to their tools; members do not", async () => {
+  mockFetch(() => [200, { count: 0 }]);
+  const { unmount } = renderAt(<MemberLayout><p>body</p></MemberLayout>, { path: "/home", user: { ...member, role: "admin" } });
+  expect(screen.getByRole("link", { name: /Manage/ })).toHaveAttribute("href", "/admin/videos");
+  expect(screen.getByRole("button", { name: "Messages" })).toBeInTheDocument();
+  unmount();
+  renderAt(<MemberLayout><p>body</p></MemberLayout>, { path: "/home", user: { ...member, role: "manager" } });
+  expect(screen.getByRole("link", { name: /Manage/ })).toHaveAttribute("href", "/manager");
+});
+
+test("members see no Manage tab", () => {
+  mockFetch(() => [200, { count: 0 }]);
+  renderAt(<MemberLayout><p>body</p></MemberLayout>, { path: "/home", user: member });
+  expect(screen.queryByRole("link", { name: /Manage/ })).not.toBeInTheDocument();
+});
+
 test("admin sidebar has one link per page", () => {
   renderAt(<DashboardLayout nav={ADMIN_NAV} title="Service videos"><p>x</p></DashboardLayout>,
     { path: "/admin/videos", user: { ...member, role: "admin" } });
