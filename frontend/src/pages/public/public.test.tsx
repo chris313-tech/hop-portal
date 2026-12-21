@@ -8,6 +8,7 @@ import { SignUp } from "./SignUp";
 import { Welcome } from "./Welcome";
 
 test("welcome links to sign up and sign in, shows church name and motto", () => {
+  sessionStorage.setItem("hop_splash_seen", "1");
   renderAt(<Welcome />, { path: "/", user: null });
   expect(screen.getByRole("heading", { name: /House of Power Ministry International/ })).toBeInTheDocument();
   expect(screen.getByText("Heaven Oo!!! Ɛho ɛna Yɛpɛ")).toBeInTheDocument();

@@ -21,3 +21,8 @@ def test_default_secret_ok_for_local_sqlite():
 def test_strong_secret_ok_with_postgres():
     s = Settings(_env_file=None, database_url="postgresql+psycopg://u:p@db/hop", jwt_secret="x" * 40)
     assert s.jwt_secret == "x" * 40
+
+
+def test_members_stay_signed_in_for_six_months():
+    # Installed on the home screen, the app should open straight in, not ask for the PIN every week.
+    assert Settings(_env_file=None).jwt_minutes == 60 * 24 * 180

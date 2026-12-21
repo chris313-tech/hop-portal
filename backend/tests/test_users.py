@@ -112,3 +112,19 @@ def test_admin_cannot_reset_manager_pin(client, make_user):
     m, _ = make_user(role="manager")
     _, at = make_user(role="admin")
     assert client.post(f"/users/{m['id']}/reset-pin", headers=auth(at), json={"pin": "4321"}).status_code == 403
+
+
+def test_member_changes_own_pin(client, make_user):
+    u, t = make_user(phone="0241112222", pin="1234")
+    bad = client.post("/users/me/pin", headers=auth(t), json={"current_pin": "9999", "new_pin": "4321"})
+    assert bad.status_code == 400
+    ok = client.post("/users/me/pin", headers=auth(t), json={"current_pin": "1234", "new_pin": "4321"})
+    assert ok.status_code == 204
+    assert client.post("/auth/login", json={"phone": "0241112222", "pin": "1234"}).status_code == 401
+    assert client.post("/auth/login", json={"phone": "0241112222", "pin": "4321"}).status_code == 200
+
+
+def test_new_pin_must_be_4_digits(client, make_user):
+    _, t = make_user()
+    r = client.post("/users/me/pin", headers=auth(t), json={"current_pin": "1234", "new_pin": "12a4"})
+    assert r.status_code == 422

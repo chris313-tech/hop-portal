@@ -46,6 +46,11 @@ class PinIn(BaseModel):
     pin: str = Pin
 
 
+class ChangePinIn(BaseModel):
+    current_pin: str
+    new_pin: str = Pin
+
+
 class SettingsIO(BaseModel):
     church_lat: float = Field(ge=-90, le=90)
     church_lng: float = Field(ge=-180, le=180)

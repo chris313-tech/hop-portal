@@ -10,7 +10,7 @@ class Settings(BaseSettings):
 
     database_url: str = "sqlite:///./hop.db"
     jwt_secret: str = DEV_SECRET
-    jwt_minutes: int = 60 * 24 * 7
+    jwt_minutes: int = 60 * 24 * 180  # 6 months: the home-screen app opens straight in
     cors_origins: str = "http://localhost:5173"
     uploads_dir: str = "uploads"
     timezone: str = "Africa/Accra"

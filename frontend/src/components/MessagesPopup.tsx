@@ -4,6 +4,7 @@ import type { Announcement } from "../api/types";
 import { useAuth } from "../auth/AuthContext";
 import { ConfirmDelete } from "./ConfirmDelete";
 import { BellIcon } from "./Icons";
+import { Sheet } from "./Sheet";
 
 function when(iso: string) {
   return new Date(iso + (iso.endsWith("Z") ? "" : "Z")).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
@@ -45,12 +46,7 @@ export function MessagesButton() {
         {count > 0 && <span className="badge" aria-hidden="true">{count}</span>}
       </button>
       {open && (
-        <div className="modal-backdrop" onClick={() => setOpen(false)}>
-          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="msgs-title" onClick={(e) => e.stopPropagation()}>
-            <div className="section-head">
-              <h2 id="msgs-title">Messages</h2>
-              <button type="button" className="btn btn-outline" onClick={() => setOpen(false)}>Close</button>
-            </div>
+        <Sheet title="Messages" onClose={() => setOpen(false)}>
             {items === null && <p className="muted">Loading…</p>}
             {items?.length === 0 && <p className="muted">No messages yet.</p>}
             {items?.map((a) => (
@@ -68,8 +64,7 @@ export function MessagesButton() {
                 )}
               </article>
             ))}
-          </div>
-        </div>
+        </Sheet>
       )}
     </>
   );

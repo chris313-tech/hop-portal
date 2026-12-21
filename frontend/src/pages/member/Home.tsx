@@ -1,8 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { api, ApiError } from "../../api/client";
+import { Link } from "react-router";
+import { api, ApiError, assetUrl } from "../../api/client";
+import { useAuth } from "../../auth/AuthContext";
+import { toast } from "../../components/Toast";
+import { greeting, useLatest, useMySundays } from "./churchData";
 import type { ChurchSettings } from "../../api/types";
 import { MemberLayout } from "../../components/MemberLayout";
-import { AgainIcon, AlertIcon, ChurchIcon, HandIcon, PinIcon, SpeakerIcon, TickIcon } from "../../components/Icons";
+import { AgainIcon, AlertIcon, ChurchIcon, HandIcon, PictureIcon, PinIcon, PlayIcon, SpeakerIcon, TickIcon } from "../../components/Icons";
 import { GeoError, getPosition } from "../../lib/geolocation";
 import { speak } from "../../lib/speak";
 
@@ -11,6 +15,9 @@ type State =
 
 /** Home: one very large PRESENT button. Results shown by colour, picture and a few words. */
 export function Home() {
+  const { user } = useAuth();
+  const sundays = useMySundays();
+  const { videos, photos } = useLatest();
   const [state, setState] = useState<State>("idle");
   const [hours, setHours] = useState({ start: "08:00", end: "13:00" });
 
@@ -24,6 +31,7 @@ export function Home() {
       const pos = await getPosition();
       await api("/checkins", { method: "POST", body: pos });
       setState("present");
+      toast("You are marked present. God bless you!");
     } catch (e) {
       if (e instanceof GeoError) { setState("location_off"); return; }
       if (e instanceof ApiError && e.status === 422 && e.detail && typeof e.detail === "object" && "code" in e.detail) {
@@ -60,7 +68,11 @@ export function Home() {
 
   return (
     <MemberLayout>
-      <div className="present-area">
+      <section className="hero">
+        <p className="hero-greet">{greeting()}, {user?.full_name.split(" ")[0]}</p>
+        <h1 className="hero-title">Welcome to church</h1>
+      </section>
+      <div className="present-area hero-card">
         {state === "idle" ? (
           <button type="button" className={`big-circle ${v.cls}`} onClick={press} aria-describedby="state-text">{v.circle}</button>
         ) : (
@@ -76,6 +88,42 @@ export function Home() {
           <SpeakerIcon size={22} /> Listen
         </button>
       </div>
+
+      {sundays && (
+        <div className="card pad progress-card">
+          <div className="progress-head">
+            <strong>Your Sundays</strong>
+            <span className="muted">{sundays.attended} of last {sundays.total}</span>
+          </div>
+          <div className="progress" role="progressbar" aria-label="Sundays you came"
+            aria-valuenow={sundays.attended} aria-valuemin={0} aria-valuemax={sundays.total}>
+            <span style={{ width: `${(sundays.attended / Math.max(1, sundays.total)) * 100}%` }} />
+          </div>
+          <Link to="/sundays" className="muted" style={{ fontWeight: 700 }}>See my Sundays</Link>
+        </div>
+      )}
+
+      {(videos.length > 0 || photos.length > 0) && (
+        <section aria-label="Latest from church" className="latest">
+          <h2>Latest from church</h2>
+          <div className="carousel">
+            {videos.map((v) => (
+              <Link key={`v${v.id}`} to="/videos" className="slide">
+                <img src={v.thumbnail_url} alt="" loading="lazy" />
+                <span className="slide-badge"><PlayIcon size={16} /> Service</span>
+                <strong>{v.title}</strong>
+              </Link>
+            ))}
+            {photos.map((p) => (
+              <Link key={`p${p.id}`} to="/photos" className="slide">
+                <img src={assetUrl(p.url) ?? ""} alt="" loading="lazy" />
+                <span className="slide-badge"><PictureIcon size={16} /> Picture</span>
+                <strong>{p.caption || "Church picture"}</strong>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </MemberLayout>
   );
 }

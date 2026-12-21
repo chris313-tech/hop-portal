@@ -13,8 +13,8 @@ from app.config import settings
 from app.db import get_db
 from app.deps import get_current_user, require_role
 from app.models import Checkin, User, soft_delete
-from app.schemas import MemberRow, PinIn, RoleIn, UserOut
-from app.security import hash_pin
+from app.schemas import ChangePinIn, MemberRow, PinIn, RoleIn, UserOut
+from app.security import hash_pin, verify_pin
 from app.serialize import user_out
 from app import timeutil
 from app.timeutil import last_sundays
@@ -49,6 +49,15 @@ async def upload_photo(file: UploadFile, user: User = Depends(get_current_user),
         except OSError:
             pass
     return user_out(user)
+
+
+@router.post("/me/pin", status_code=204)
+def change_my_pin(data: ChangePinIn, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    if not verify_pin(data.current_pin, user.pin_hash):
+        raise HTTPException(400, "Your current PIN is not correct")
+    user.pin_hash = hash_pin(data.new_pin)
+    db.commit()
+    return Response(status_code=204)
 
 
 def _get_active(db: Session, user_id: int) -> User:
